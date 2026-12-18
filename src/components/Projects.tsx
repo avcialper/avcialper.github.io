@@ -20,13 +20,15 @@ export default function Projects({ lang }: ProjectsProps) {
                 {PROJECTS.map((project) => (
                     <Card key={project.id} className="project-card">
                         <div className="project-card-header">
-                            <div className="project-image-frame">
-                                <img
-                                    src={project.image}
-                                    alt={project.title}
-                                    className="project-image"
-                                />
-                            </div>
+                            {project.image && (
+                                <div className="project-image-frame">
+                                    <img
+                                        src={project.image}
+                                        alt={project.title}
+                                        className="project-image"
+                                    />
+                                </div>
+                            )}
                             <div className="project-title-info">
                                 <div className="project-header">
                                     <div className="project-title-wrapper">

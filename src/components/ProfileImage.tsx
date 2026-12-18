@@ -1,10 +1,16 @@
 import { useState, useEffect } from 'react';
 
+const androidifyEnabled = false;
+
 export default function ProfileImage() {
     const [isFlipped, setIsFlipped] = useState(false);
     const [introFinished, setIntroFinished] = useState(false);
 
     useEffect(() => {
+        if (!androidifyEnabled) {
+            return;
+        }
+
         const toAndroidifyTimer = window.setTimeout(() => {
             setIsFlipped(true);
         }, 1200);
@@ -25,6 +31,10 @@ export default function ProfileImage() {
     }, []);
 
     const handleCardClick = () => {
+        if (!androidifyEnabled) {
+            return;
+        }
+
         if (introFinished) {
             setIsFlipped((prev) => !prev);
         }
@@ -37,7 +47,13 @@ export default function ProfileImage() {
                     className={`profile-card-inner ${isFlipped ? 'flipped' : ''}`}
                     onClick={handleCardClick}
                     style={{ cursor: introFinished ? 'pointer' : 'default' }}
-                    title={introFinished ? (isFlipped ? 'Show Original' : 'Show Androidify') : undefined}
+                    title={
+                        introFinished
+                            ? isFlipped
+                                ? 'Show Original'
+                                : 'Show Androidify'
+                            : undefined
+                    }
                 >
                     <div className="profile-card-front">
                         <img
